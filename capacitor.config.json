@@ -1,0 +1,8 @@
+{
+  "appId": "dz.webetu.app",
+  "appName": "Webetu",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": true
+  }
+}

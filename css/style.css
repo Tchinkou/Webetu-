@@ -1,0 +1,299 @@
+/* ============================ Webetu — styles ============================ */
+:root{
+  --green:#1BB495; --green-d:#159b80; --green-l:#2ecaa9;
+  --green-soft:#e7f7f2;
+  --bg:#f2f4f6; --card:#ffffff; --text:#1f2937; --muted:#6b7280;
+  --line:#e5e7eb; --field:#f3f4f6; --shadow:0 6px 18px rgba(0,0,0,.06);
+  --nav:#2a2f3a; --nav-ico:#aeb4bf;
+  --red:#ef4444; --amber:#f59e0b; --blue:#3b82f6; --purple:#8b5cf6;
+  --radius:18px;
+}
+[data-theme="dark"]{
+  --bg:#0f141c; --card:#171d27; --text:#e8edf3; --muted:#8b93a1;
+  --line:#242c38; --field:#1e2630; --shadow:0 6px 18px rgba(0,0,0,.4);
+  --nav:#121820; --nav-ico:#8b93a1; --green-soft:#133b33;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Naskh Arabic",Arial,sans-serif;
+  background:var(--bg); color:var(--text);
+  overscroll-behavior:none;
+}
+#app{max-width:480px;margin:0 auto;min-height:100%;position:relative;background:var(--bg)}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+img{max-width:100%}
+svg{width:22px;height:22px;flex-shrink:0}
+.hidden{display:none !important}
+
+/* ---------- Toast ---------- */
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);
+  background:#111827ee;color:#fff;padding:10px 16px;border-radius:999px;
+  font-size:13px;z-index:999;max-width:90%;text-align:center}
+
+/* =========================================================
+   LOGIN
+   ========================================================= */
+.login{min-height:100vh;display:flex;flex-direction:column;background:var(--bg)}
+.login-top{background:var(--green);height:230px;border-bottom-left-radius:40px;border-bottom-right-radius:40px;position:relative}
+.login-body{flex:1;display:flex;flex-direction:column;align-items:center;padding:0 24px 24px}
+.progres-card{background:#1b2028;border-radius:22px;padding:26px 22px;margin-top:-150px;width:100%;
+  position:relative;z-index:2;
+  box-shadow:0 16px 30px rgba(0,0,0,.18);text-align:center}
+.progres-logo{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:14px}
+.progres-logo .p-text{font-size:40px;font-weight:800;color:#fff;letter-spacing:1px}
+.progres-swoosh{width:46px;height:40px}
+.progres-ministry-ar{color:#fff;font-size:15px;font-weight:700;margin:6px 0 2px}
+.progres-ministry-fr{color:#c9ccd2;font-size:9.5px;line-height:1.3}
+.dz-flag{width:30px;height:20px;border-radius:3px;vertical-align:middle;margin:0 6px}
+.login-title{font-size:26px;font-weight:800;margin:30px 0 6px}
+.login-underline{width:46px;height:4px;background:var(--green);border-radius:4px;margin-bottom:26px}
+.login-form{width:100%;background:var(--card);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+.field-label{display:block;text-align:center;color:var(--muted);font-size:14px;margin:10px 0}
+.field{display:flex;align-items:center;gap:10px;background:var(--field);border:1px solid var(--line);
+  border-radius:999px;padding:14px 18px;margin-bottom:6px}
+.field input{flex:1;border:none;background:none;outline:none;font-size:15px;color:var(--text);min-width:0}
+.field svg{width:20px;height:20px;color:var(--muted);flex-shrink:0}
+.btn-primary{width:100%;background:var(--green);color:#fff;font-size:16px;font-weight:700;
+  border-radius:999px;padding:15px;margin-top:18px;box-shadow:0 8px 18px rgba(27,180,149,.35)}
+.btn-primary:active{transform:translateY(1px)}
+.login-rights{color:var(--muted);font-size:12px;margin-top:26px}
+.lang-row{display:flex;gap:8px;justify-content:center;margin-top:16px}
+.lang-row button{padding:6px 14px;border-radius:999px;border:1px solid var(--line);font-size:12px;color:var(--muted)}
+.lang-row button.active{background:var(--green);color:#fff;border-color:var(--green)}
+
+/* =========================================================
+   APP CHROME (header + bottom nav)
+   ========================================================= */
+.screen{min-height:100vh;padding-bottom:84px}
+.topbar{position:sticky;top:0;z-index:20;background:var(--green);color:#fff;
+  display:flex;align-items:center;gap:12px;padding:16px 16px;
+  border-bottom-left-radius:0;}
+.topbar.rounded{border-bottom-left-radius:22px;border-bottom-right-radius:22px}
+.topbar .tb-title{flex:1;font-size:19px;font-weight:800;text-align:center}
+.topbar .tb-ico{width:30px;height:30px;display:flex;align-items:center;justify-content:center}
+.topbar .tb-ico svg{width:22px;height:22px}
+.home-top .tb-title{text-align:start}
+
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;
+  background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 10px calc(6px + env(safe-area-inset-bottom));z-index:30}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;
+  color:var(--muted);font-size:11px;border-radius:16px}
+.nav-item svg{width:22px;height:22px}
+.nav-item.active{background:var(--nav);color:#fff;margin:2px;}
+.nav-item.active svg{color:#fff}
+
+/* ---------- content ---------- */
+.content{padding:16px}
+.section-pad{padding:16px}
+
+/* university header card */
+.uni-card{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:var(--radius);
+  padding:14px 16px;box-shadow:var(--shadow);margin:16px}
+.uni-card .uni-logo{width:52px;height:52px;border-radius:10px;object-fit:contain;background:#fff}
+.uni-card .uni-name{font-weight:800;font-size:15px}
+.uni-card .uni-reg{color:var(--muted);font-size:11px;margin-top:3px;word-break:break-all}
+
+/* promo banner */
+.promo{margin:0 16px 14px;border-radius:16px;overflow:hidden;background:linear-gradient(90deg,#0e2f5a,#15477f);
+  color:#fff;display:flex;align-items:center;justify-content:space-between;padding:14px 16px;position:relative}
+.promo .p-ar{font-size:20px;font-weight:800}
+.promo .p-sub{font-size:10px;opacity:.9;margin-top:2px}
+.promo .p-badge{background:#ffd43b;color:#1b2028;font-weight:800;border-radius:8px;padding:6px 10px;font-size:12px}
+.dots{display:flex;gap:5px;justify-content:center;margin:2px 0 14px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--line);display:inline-block}
+.dots i.on{background:var(--green);width:18px;border-radius:5px}
+
+/* menu grid */
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px 16px}
+.menu-tile{background:var(--green);color:#fff;border-radius:16px;padding:16px 12px;
+  display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;
+  box-shadow:0 6px 14px rgba(27,180,149,.25);min-height:96px;justify-content:center}
+.menu-tile:active{transform:scale(.97)}
+.menu-tile .mt-ico{width:34px;height:34px;display:flex;align-items:center;justify-content:center}
+.menu-tile .mt-ico svg{width:30px;height:30px}
+.menu-tile .mt-label{font-size:12.5px;font-weight:600;line-height:1.25}
+
+/* =========================================================
+   Generic cards / lists
+   ========================================================= */
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin:12px 16px}
+.list-row{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:14px;
+  padding:14px;margin:10px 16px;box-shadow:var(--shadow)}
+.row-ico{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.row-ico svg{width:22px;height:22px;color:#fff}
+.row-main{flex:1}
+.row-title{font-weight:600;font-size:14px}
+.row-sub{color:var(--muted);font-size:12px;margin-top:2px}
+.badge{font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;display:inline-flex;align-items:center;gap:5px}
+.badge.pending{background:#fff4e0;color:#c77700}
+.badge.cleared{background:var(--green-soft);color:var(--green-d)}
+[data-theme="dark"] .badge.pending{background:#3a2e13}
+
+/* status header (discharge) */
+.status-head{background:var(--green);margin:-16px -16px 0;border-radius:var(--radius) var(--radius) 0 0;
+  padding:18px;color:#fff;display:flex;align-items:center;gap:16px}
+.ring{width:58px;height:58px;border-radius:50%;background:conic-gradient(#fff var(--p,0%),#ffffff55 0);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ring span{width:46px;height:46px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.status-head .sh-title{font-weight:800;font-size:15px}
+.status-head .sh-sub{font-size:11px;opacity:.9;margin-top:3px}
+.note-line{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:12px;padding:14px 16px;justify-content:center}
+
+/* tabs (semester / session / year) */
+.pill-tabs{display:flex;gap:10px;padding:14px 16px;overflow-x:auto}
+.pill-tabs button{white-space:nowrap;padding:8px 18px;border-radius:999px;border:1.5px solid var(--green);
+  color:var(--green);font-weight:700;font-size:13px;background:transparent}
+.pill-tabs button.active{background:var(--green);color:#fff}
+.seg{display:flex;border-bottom:1px solid var(--line);margin:0 0 6px}
+.seg button{flex:1;padding:14px;font-weight:700;font-size:13px;color:var(--muted);position:relative}
+.seg button.active{color:var(--green)}
+.seg button.active::after{content:"";position:absolute;bottom:0;left:16px;right:16px;height:3px;background:var(--green);border-radius:3px}
+
+.day-tabs{display:flex;gap:8px;padding:10px 16px;overflow-x:auto}
+.day-tabs button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 12px;border-radius:12px;color:var(--muted);font-size:12px;min-width:44px}
+.day-tabs button .d-num{width:22px;height:22px;border-radius:50%;background:var(--field);display:flex;align-items:center;justify-content:center;font-size:11px}
+.day-tabs button.active{color:var(--green);font-weight:700}
+.day-tabs button.active .d-num{background:var(--green);color:#fff}
+
+/* empty state */
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:60px 24px;text-align:center;color:var(--muted)}
+.empty svg{width:70px;height:70px;color:var(--line)}
+.empty .e-title{font-weight:700;color:var(--text);font-size:15px}
+.empty .e-sub{font-size:13px}
+
+/* timetable session */
+.sess{display:flex;gap:0;background:var(--card);border-radius:14px;margin:10px 16px;box-shadow:var(--shadow);overflow:hidden}
+.sess .s-bar{width:5px;flex-shrink:0}
+.sess .s-main{flex:1;padding:14px}
+.sess .s-mod{font-weight:600;font-size:14px}
+.sess .s-room{color:var(--muted);font-size:12px;margin-top:6px;display:flex;align-items:center;gap:5px}
+.sess .s-type{font-size:10px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.sess .s-time{padding:14px;text-align:center;border-inline-start:1px solid var(--line);min-width:84px}
+.sess .s-time b{display:block;font-size:14px}
+.sess .s-time small{color:var(--muted);font-size:12px}
+
+/* data table (exam grades / transcripts) */
+.dtable{width:100%;border-collapse:collapse;font-size:13px}
+.dtable th{color:var(--muted);text-align:start;font-weight:600;padding:10px 6px;font-size:12px}
+.dtable td{padding:12px 6px;border-top:1px solid var(--line)}
+.grade-pass{color:var(--green-d);font-weight:700}
+.grade-fail{color:var(--red);font-weight:700}
+
+/* appeal footer */
+.appeal{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;
+  background:var(--blue);color:#fff;padding:14px 18px calc(14px + env(safe-area-inset-bottom));z-index:25}
+.appeal b{display:block;font-size:14px}
+.appeal span{font-size:12px;opacity:.95}
+.has-appeal{padding-bottom:150px}
+
+/* assessment / percentage rows */
+.mini-row{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--card);border-radius:14px;padding:12px 14px;margin:10px 16px;box-shadow:var(--shadow)}
+.mini-row .mr-name{font-size:13.5px;font-weight:600;flex:1}
+.chip{font-size:11px;font-weight:700;padding:5px 9px;border-radius:999px}
+.chip.type{background:#fde8e8;color:#c0392b}
+[data-theme="dark"] .chip.type{background:#3a1f1f}
+.chip.empty{background:#fdecec;color:#c0392b;display:inline-flex;gap:4px;align-items:center}
+.chip.val{background:var(--green-soft);color:var(--green-d)}
+.chip.w{background:var(--green-soft);color:var(--green-d)}
+
+/* enrollments */
+.enr-current{background:linear-gradient(135deg,var(--green),var(--green-l));color:#fff;border-radius:18px;padding:18px;margin:14px 16px;box-shadow:var(--shadow)}
+.enr-year{display:inline-flex;align-items:center;gap:6px;background:#ffffff2e;padding:5px 10px;border-radius:8px;font-size:12px;margin-bottom:12px}
+.enr-level{font-size:20px;font-weight:800}
+.enr-level small{font-size:12px;font-weight:600;background:#ffffff33;padding:2px 8px;border-radius:6px;margin-inline-start:6px}
+.enr-type{opacity:.9;font-size:13px;margin:2px 0 12px}
+.enr-chips{display:flex;flex-wrap:wrap;gap:8px}
+.enr-chips span{background:#ffffff2b;padding:5px 10px;border-radius:999px;font-size:12px}
+.enr-prev-title{color:var(--muted);font-size:13px;padding:6px 16px}
+.enr-prev{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:14px;padding:14px;margin:8px 16px;box-shadow:var(--shadow)}
+.enr-prev .ep-ico{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0}
+.enr-prev .ep-main{flex:1}
+.enr-prev .ep-badge{font-size:10px;font-weight:700;color:#fff;border-radius:6px;padding:2px 7px;margin-inline-start:6px}
+
+/* ONOU */
+.onou-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px}
+.onou-card{border-radius:16px;padding:18px 14px;color:#fff;min-height:130px;display:flex;flex-direction:column;justify-content:space-between}
+.onou-card .oc-ico{width:34px;height:34px}
+.onou-card .oc-t{font-weight:800;font-size:15px}
+.onou-card .oc-s{font-size:11px;opacity:.9;margin-top:2px}
+
+/* form controls */
+.input-card{background:var(--card);border-radius:14px;box-shadow:var(--shadow);margin:12px 16px;padding:6px 14px}
+.select{display:flex;align-items:center;gap:10px;padding:14px 4px}
+.select select,.select input{flex:1;border:none;background:none;outline:none;color:var(--text);font-size:14px}
+.meal-row{display:flex;gap:10px;padding:0 16px;margin:6px 0}
+.meal{flex:1;background:var(--card);border-radius:14px;padding:14px 6px;text-align:center;box-shadow:var(--shadow);color:var(--muted);font-size:12px}
+.meal.active{outline:2px solid var(--green);color:var(--green);font-weight:700}
+.meal svg{width:26px;height:26px;margin-bottom:6px}
+.note-box{background:#fff8e6;border-radius:12px;padding:12px 14px;margin:10px 16px;font-size:12px;color:#8a6d1f;display:flex;gap:8px}
+[data-theme="dark"] .note-box{background:#2d2712;color:#d6b65a}
+
+/* =========================================================
+   PROFILE
+   ========================================================= */
+.profile-head{background:#171d27;color:#fff;padding:30px 16px 24px;text-align:center;border-bottom-left-radius:24px;border-bottom-right-radius:24px}
+.profile-head .pf-avatar{width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid #ffffff22;margin-bottom:12px}
+.profile-head .pf-name{font-size:22px;font-weight:800}
+.profile-head .pf-uni{opacity:.8;font-size:13px;margin-top:3px}
+.pf-section-title{color:var(--muted);font-size:12px;font-weight:700;padding:14px 16px 4px;text-transform:uppercase;letter-spacing:.5px}
+.pf-row{display:flex;align-items:center;gap:12px;background:var(--card);padding:14px 16px;margin:8px 16px;border-radius:14px;box-shadow:var(--shadow)}
+.pf-row svg{width:22px;height:22px;color:var(--green)}
+.pf-row .pf-k{color:var(--muted);font-size:12px}
+.pf-row .pf-v{font-weight:600;font-size:14px}
+.pf-row .pf-main{flex:1}
+.pf-toggle{margin-inline-start:auto;display:flex;gap:6px}
+.pf-toggle button{padding:5px 12px;border-radius:999px;border:1px solid var(--line);font-size:12px;color:var(--muted)}
+.pf-toggle button.active{background:var(--green);color:#fff;border-color:var(--green)}
+.logout-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--red);color:#fff;
+  font-weight:700;border-radius:14px;padding:15px;margin:16px;width:calc(100% - 32px)}
+
+/* =========================================================
+   STUDENT CARD (Cards tab) — flippable
+   ========================================================= */
+.card-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(100vh - 160px);padding:20px}
+.flip{width:300px;height:480px;perspective:1400px}
+.flip-inner{position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d;cursor:pointer}
+.flip.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;overflow:hidden;
+  background:#fff;box-shadow:0 20px 40px rgba(0,0,0,.25);color:#222}
+.flip-back{transform:rotateY(180deg)}
+/* the card is designed landscape, rotated to fit portrait stage */
+.id-card{position:absolute;top:50%;left:50%;width:460px;height:290px;transform:translate(-50%,-50%) rotate(90deg);
+  background:#fff;padding:16px 20px;color:#222;direction:rtl}
+.id-top{display:flex;align-items:center;justify-content:space-between}
+.id-logo{height:30px}
+.id-year{font-size:11px;color:#555}
+.id-title{text-align:center;font-weight:800;font-size:17px;color:#1b7a66;margin:6px 0}
+.id-wave{height:3px;background:repeating-linear-gradient(90deg,#1BB495 0 10px,transparent 10px 16px);margin:4px 0 10px}
+.id-body{display:flex;gap:14px}
+.id-photo{width:74px;height:90px;object-fit:cover;border:1px solid #ccc;border-radius:4px}
+.id-fields{flex:1;font-size:11.5px;line-height:1.9}
+.id-fields b{color:#111}
+.id-qr{width:60px;height:60px;position:absolute;bottom:14px;left:20px}
+.id-reg{position:absolute;bottom:16px;right:20px;font-size:9px;color:#777;writing-mode:vertical-rl}
+.card-hint{color:var(--muted);font-size:12px;margin-top:18px;text-align:center}
+.card-actions{display:flex;gap:10px;margin-top:16px}
+.card-actions button{padding:10px 18px;border-radius:999px;border:1px solid var(--line);font-size:13px;color:var(--text);display:flex;align-items:center;gap:6px}
+
+/* =========================================================
+   SCAN ONBOARDING
+   ========================================================= */
+.scan{min-height:100vh;display:flex;flex-direction:column;background:#0b0f16;color:#fff}
+.scan-head{padding:22px 20px 10px;text-align:center}
+.scan-head h2{font-size:20px;margin:0 0 6px}
+.scan-head p{color:#9aa3b2;font-size:13px;margin:0}
+.scan-view{flex:1;position:relative;margin:16px;border-radius:20px;overflow:hidden;background:#000;display:flex;align-items:center;justify-content:center}
+.scan-view video{width:100%;height:100%;object-fit:cover}
+.scan-frame{position:absolute;inset:14%;border:3px solid #1BB495;border-radius:18px;box-shadow:0 0 0 2000px rgba(0,0,0,.35)}
+.scan-frame::before,.scan-frame::after{content:"";position:absolute;width:26px;height:26px;border:4px solid #fff}
+.scan-tools{padding:16px 20px calc(20px + env(safe-area-inset-bottom))}
+.scan-tools .btn-primary{margin-top:8px}
+.scan-skip{display:block;text-align:center;color:#9aa3b2;margin-top:14px;font-size:13px;background:none}
+.scan-status{text-align:center;color:#1BB495;font-size:13px;min-height:18px;margin-top:8px}
+
+/* small helpers */
+.center{text-align:center}
+.mt{margin-top:12px}
+.spacer{height:12px}
