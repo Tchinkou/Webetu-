@@ -9,7 +9,8 @@
     "apk": "npm run prepare:www && npx cap sync android && cd android && ./gradlew assembleDebug"
   },
   "devDependencies": {
-    "@capacitor/cli": "^6.1.2"
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/assets": "^3.0.5"
   },
   "dependencies": {
     "@capacitor/core": "^6.1.2",
